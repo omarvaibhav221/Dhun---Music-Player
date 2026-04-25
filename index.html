@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhun</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading">
+        <div class="loader-container">
+            <img src="resources/logo.png" alt="Dhun" class="loader-logo">
+            <p class="loader-text">Loading</p>
+        </div>
+    </div>
+
+    <!-- 🔐 Clerk Auth UI -->
+    <div id="auth"></div>
+
+
+    <!-- 🎵 MAIN APP (hidden until login) -->
+    <div id="mainApp" style="display:none;">
+
+    <nav>
+        <ul>
+            <li class="brand"> <img src="resources/logo.png" alt="Dhun"> Dhun</li>
+            <li> Home</li>
+            <li> Your Playlist </li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="songsList">
+            <h1>Best of NCS- No copyright songs</h1>
+
+            <div class="songContainer">
+                <!-- (same songs as your original) -->
+                <div class="songItems"><img src="resources/covers/1.jpg"><span>Let me Love You</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/2.jpg"><span>Believer</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/3.jpg"><span>Fast & Furious</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/4.jpg"><span>STAY</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/5.jpg"><span>BABY</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/6.jpg"><span>Never Say Never</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/7.jpg"><span>One Time</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/8.jpg"><span>Beauty & Beast</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/9.jpg"><span>Monster</span><i class="fas fa-play"></i></div>
+                <div class="songItems"><img src="resources/covers/10.jpg"><span>As I Am</span><i class="fas fa-play"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom">
+        <input type="range" id="myProgressbar" value="0" min="0" max="100"/>
+        <div class="icons">
+            <i class="fas fa-3x fa-step-backward" id="backward"></i>
+            <i class="far fa-3x fa-play-circle" id="masterPlay"></i>
+            <i class="fas fa-3x fa-step-forward" id="forward"></i>
+        </div>
+        <div class="songBar">
+            <img src="resources/musicbars.gif" width="150px" id="gif">
+            <span>Let me Love You</span>
+        </div>
+    </div>
+
+    </div> <!-- END mainApp -->
+
+    <!-- FontAwesome -->
+    <script src="https://kit.fontawesome.com/895a36853d.js"></script>
+
+    <!-- clerk ui script -->
+    
+    <!-- 🔥 Clerk Script -->
+    <script
+      async
+  crossorigin="anonymous"
+  data-clerk-publishable-key="pk_test_cmFwaWQtbW9vc2UtODMuY2xlcmsuYWNjb3VudHMuZGV2JA"
+  src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js">
+    </script>
+
+    <!-- Your JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>
