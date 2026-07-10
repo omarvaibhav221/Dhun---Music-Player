@@ -24,8 +24,8 @@
     <nav>
         <ul>
             <li class="brand"> <img src="resources/logo.png" alt="Dhun"> Dhun</li>
-            <li> Home</li>
-            <li> Your Playlist </li>
+            <li><button class="navLink" id="openHomeView">Home</button></li>
+            <li><button class="navPlaylistButton" id="openPlaylistView">Your Playlist</button></li>
             <li><a href="about.html">About Us</a></li>
         </ul>
     </nav>
@@ -33,6 +33,10 @@
     <div class="container">
         <div class="songsList">
             <h1>Best of NCS- No copyright songs</h1>
+            <div class="homePlaylistChooser">
+                <label for="homePlaylistSelect">Add songs to:</label>
+                <select id="homePlaylistSelect"></select>
+            </div>
 
             <div class="songContainer">
                 <!-- (same songs as your original) -->
@@ -50,16 +54,83 @@
         </div>
     </div>
 
+    <div id="playlistView" class="playlistView hidden">
+        <aside class="librarySidebar">
+            <div class="sidebarHeader">
+                <div>
+                    <small>Your Library</small>
+                    <h2>Playlists</h2>
+                </div>
+                <button id="openCreatePlaylistField" class="sidebarPlusBtn">+</button>
+            </div>
+            <div class="createPlaylistBox hidden" id="createPlaylistBox">
+                <input type="text" id="playlistNameInput" placeholder="Create playlist" />
+                <button id="createPlaylistBtn" class="createPlaylistBtn">+</button>
+            </div>
+            <div id="libraryPlaylistList" class="libraryPlaylistList"></div>
+        </aside>
+
+        <section class="playlistMain">
+            <div class="playlistHero">
+                <div>
+                    <span class="playlistHeroLabel">Private Playlist</span>
+                    <h1 id="activePlaylistTitle">My Playlist</h1>
+                    <p id="activePlaylistCount">0 items</p>
+                </div>
+                <div class="playlistHeroActions">
+                    <button id="sharePlaylistBtn" class="playlistHeroShareBtn">Share</button>
+                    <button id="playActivePlaylist" class="playlistHeroPlayBtn">Play</button>
+                </div>
+            </div>
+            <div id="shareLinkContainer" class="shareLinkContainer hidden">
+                <input id="shareLinkInput" type="text" readonly />
+                <button id="copyShareLinkBtn" class="playlistHeroCopyBtn">Copy</button>
+                <span id="shareNote" class="shareNote hidden">Shared playlist includes uploaded local songs when possible.</span>
+            </div>
+
+            <div class="playlistDetails">
+                <div class="playlistSongHeader">
+                    <h3>Songs in playlist</h3>
+                </div>
+                <div id="playlistSongList" class="playlistSongList"></div>
+            </div>
+
+            <div class="playlistAddSongs">
+                <h3>Add songs</h3>
+                <div class="playlistAddRow">
+                    <select id="addSongSelect"></select>
+                    <button id="addSongToPlaylistBtn" class="playlistAddBtn">+</button>
+                </div>
+                <div class="playlistUploadRow">
+                    <label for="uploadSongInput">Upload song from device</label>
+                    <input id="uploadSongInput" type="file" accept="audio/*" />
+                </div>
+            </div>
+        </section>
+    </div>
+
     <div class="bottom">
-        <input type="range" id="myProgressbar" value="0" min="0" max="100"/>
-        <div class="icons">
-            <i class="fas fa-3x fa-step-backward" id="backward"></i>
-            <i class="far fa-3x fa-play-circle" id="masterPlay"></i>
-            <i class="fas fa-3x fa-step-forward" id="forward"></i>
+        <div class="progressRow">
+            <span id="currentTime">0:00</span>
+            <input type="range" id="myProgressbar" value="0" min="0" max="100"/>
+            <span id="durationTime">0:00</span>
         </div>
-        <div class="songBar">
-            <img src="resources/musicbars.gif" width="150px" id="gif">
-            <span>Let me Love You</span>
+        <div class="bottomRow">
+            <div class="songBar">
+                <img src="resources/musicbars.gif" width="80px" id="gif">
+                <div class="songInfoText">
+                    <span class="songTitle">Let me Love You</span>
+                </div>
+            </div>
+            <div class="icons">
+                <i class="fas fa-step-backward" id="backward"></i>
+                <i class="far fa-play-circle" id="masterPlay"></i>
+                <i class="fas fa-step-forward" id="forward"></i>
+            </div>
+            <div class="volumeControl">
+                <i class="fas fa-volume-down"></i>
+                <input type="range" id="volumeControl" min="0" max="100" value="70" />
+            </div>
         </div>
     </div>
 
